@@ -151,6 +151,36 @@ Verified that the percent difference formula matches the assignment
 specification and added defensive handling for baseline = 0.
 
 
+## Example 5– Repository Interface Design
+
+Prompt:
+Create a TypeScript repository interface for Route entities
+in a hexagonal architecture backend.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Reviewed the generated interface to ensure that it contains
+the required operations for retrieving routes and managing
+baseline routes.
+
+
+## Example 6 – Compliance Repository Interface
+
+Prompt:
+Create a TypeScript repository interface for managing ship
+compliance balance records.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Reviewed the interface to ensure it supports retrieving,
+saving, and adjusting compliance balance values required
+for the compliance endpoints.
+
+
 
 
 
