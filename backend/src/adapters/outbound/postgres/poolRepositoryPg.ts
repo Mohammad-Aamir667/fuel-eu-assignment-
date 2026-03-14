@@ -6,7 +6,7 @@ export class PoolRepositoryPg implements PoolRepository {
     async createPool(year: number): Promise<string> {
 
         const result = await pool.query(
-            "INSERT INTO pools (year) VALUES ($1) RETURNING id",
+            `INSERT INTO pools ("year") VALUES ($1) RETURNING id`,
             [year]
         );
 
@@ -22,7 +22,7 @@ export class PoolRepositoryPg implements PoolRepository {
 
         await pool.query(
             `INSERT INTO pool_members
-       (pool_id, ship_id, cb_before, cb_after)
+       ("poolId","shipId","cbBefore","cbAfter")
        VALUES ($1,$2,$3,$4)`,
             [poolId, shipId, cbBefore, cbAfter]
         );
@@ -31,7 +31,7 @@ export class PoolRepositoryPg implements PoolRepository {
     async getPoolMembers(poolId: string) {
 
         const result = await pool.query(
-            "SELECT * FROM pool_members WHERE pool_id=$1",
+            `SELECT * FROM pool_members WHERE "poolId"=$1`,
             [poolId]
         );
 
