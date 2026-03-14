@@ -27,22 +27,38 @@ async function seedDatabase() {
   //   ('R004','RoRo','HFO',2025,89.2,4900,11800,4300,false),
   //   ('R005','Container','LNG',2025,90.5,4950,11900,4400,false)
   // `);
+  //   await pool.query(`
+  // CREATE TABLE IF NOT EXISTS ship_compliance (
+  //   id SERIAL PRIMARY KEY,
+  //   "shipId" TEXT,
+  //   year INT,
+  //   "cbGco2eq" FLOAT
+  // )
+  // `);
+  //   await pool.query(`
+  // INSERT INTO ship_compliance ("shipId","year","cbGco2eq")
+  // VALUES
+  // ('S001',2024,1500),
+  // ('S002',2024,-800),
+  // ('S003',2024,500)
+  // `);
+
   await pool.query(`
-CREATE TABLE IF NOT EXISTS ship_compliance (
+CREATE TABLE IF NOT EXISTS bank_entries (
   id SERIAL PRIMARY KEY,
   "shipId" TEXT,
   year INT,
-  "cbGco2eq" FLOAT
+  "amountGco2eq" FLOAT
 )
 `);
   await pool.query(`
-INSERT INTO ship_compliance ("shipId","year","cbGco2eq")
+INSERT INTO bank_entries ("shipId","year","amountGco2eq")
 VALUES
-('S001',2024,1500),
-('S002',2024,-800),
-('S003',2024,500)
+('S001',2024,1000),
+('S001',2024,500),
+('S002',2024,300),
+('S003',2024,200)
 `);
-
 
   console.log("Database seeded successfully");
 
