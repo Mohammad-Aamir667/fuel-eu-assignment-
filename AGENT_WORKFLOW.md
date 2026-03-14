@@ -196,6 +196,19 @@ Reviewed the interface to ensure it supports retrieving,
 banking, and applying surplus compliance balance.
 
 
+## Example 8 – Pool Repository Interface
+
+Prompt:
+Create a TypeScript repository interface for managing compliance pools
+in a FuelEU maritime backend.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Reviewed the generated interface to ensure it supports pool creation
+and member allocation required by the pooling feature.
+
 
 
 
