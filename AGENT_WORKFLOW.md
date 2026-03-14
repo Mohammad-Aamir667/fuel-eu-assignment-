@@ -209,9 +209,35 @@ Validation:
 Reviewed the generated interface to ensure it supports pool creation
 and member allocation required by the pooling feature.
 
+## Example 9 – PostgreSQL Connection Setup
+
+Prompt:
+Create a PostgreSQL connection module using the pg library.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Reviewed the generated code to ensure it correctly initializes
+a connection pool and supports environment-based configuration.
+
+Issue:
+TypeScript error "Cannot find name 'process'".
+
+Fix:
+Installed @types/node and updated tsconfig.json to include node types.
 
 
+### Example 10 – PostgreSQL Type Definitions
 
+Issue:
+TypeScript error "Could not find declaration file for module 'pg'".
 
+Agent Used:
+ChatGPT
+
+Resolution:
+Installed @types/pg as a development dependency to provide
+TypeScript type definitions for the pg library.
 
 
