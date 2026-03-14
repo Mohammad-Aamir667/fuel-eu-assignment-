@@ -43,22 +43,40 @@ async function seedDatabase() {
   // ('S003',2024,500)
   // `);
 
+  //   await pool.query(`
+  // CREATE TABLE IF NOT EXISTS bank_entries (
+  //   id SERIAL PRIMARY KEY,
+  //   "shipId" TEXT,
+  //   year INT,
+  //   "amountGco2eq" FLOAT
+  // )
+  // `);
+  //   await pool.query(`
+  // INSERT INTO bank_entries ("shipId","year","amountGco2eq")
+  // VALUES
+  // ('S001',2024,1000),
+  // ('S001',2024,500),
+  // ('S002',2024,300),
+  // ('S003',2024,200)
+  // `);
   await pool.query(`
-CREATE TABLE IF NOT EXISTS bank_entries (
+CREATE TABLE IF NOT EXISTS pools (
   id SERIAL PRIMARY KEY,
-  "shipId" TEXT,
   year INT,
-  "amountGco2eq" FLOAT
+  "createdAt" TIMESTAMP DEFAULT NOW()
 )
 `);
+
   await pool.query(`
-INSERT INTO bank_entries ("shipId","year","amountGco2eq")
-VALUES
-('S001',2024,1000),
-('S001',2024,500),
-('S002',2024,300),
-('S003',2024,200)
+CREATE TABLE IF NOT EXISTS pool_members (
+  id SERIAL PRIMARY KEY,
+  "poolId" INT,
+  "shipId" TEXT,
+  "cbBefore" FLOAT,
+  "cbAfter" FLOAT
+)
 `);
+
 
   console.log("Database seeded successfully");
 
