@@ -9,11 +9,11 @@ export class ComplianceRepositoryPg implements ComplianceRepository {
     ): Promise<number | null> {
 
         const result = await pool.query(
-            "SELECT cb_gco2eq FROM ship_compliance WHERE ship_id = $1 AND year = $2",
+            `SELECT "cbGco2eq" FROM ship_compliance WHERE "shipId" = $1 AND year = $2`,
             [shipId, year]
         );
 
-        return result.rows[0]?.cb_gco2eq ?? null;
+        return result.rows[0]?.cbGco2eq ?? null;
     }
 
     async saveComplianceBalance(
@@ -23,7 +23,7 @@ export class ComplianceRepositoryPg implements ComplianceRepository {
     ): Promise<void> {
 
         await pool.query(
-            `INSERT INTO ship_compliance (ship_id, year, cb_gco2eq)
+            `INSERT INTO ship_compliance ("shipId","year","cbGco2eq")
        VALUES ($1,$2,$3)`,
             [shipId, year, cb]
         );
@@ -35,10 +35,10 @@ export class ComplianceRepositoryPg implements ComplianceRepository {
     ): Promise<number | null> {
 
         const result = await pool.query(
-            "SELECT cb_gco2eq FROM ship_compliance WHERE ship_id = $1 AND year = $2",
+            `SELECT "cbGco2eq" FROM ship_compliance WHERE "shipId" = $1 AND year = $2`,
             [shipId, year]
         );
 
-        return result.rows[0]?.cb_gco2eq ?? null;
+        return result.rows[0]?.cbGco2eq ?? null;
     }
 }
