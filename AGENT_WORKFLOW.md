@@ -182,6 +182,20 @@ for the compliance endpoints.
 
 
 
+## Example 7 – Banking Repository Interface
+
+Prompt:
+Create a TypeScript repository interface for managing banked compliance
+balance in a FuelEU maritime backend.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Reviewed the interface to ensure it supports retrieving,
+banking, and applying surplus compliance balance.
+
+
 
 
 
