@@ -9,7 +9,9 @@ export class BankRepositoryPg implements BankRepository {
     ): Promise<number> {
 
         const result = await pool.query(
-            "SELECT SUM(amount_gco2eq) as total FROM bank_entries WHERE ship_id=$1 AND year=$2",
+            `SELECT SUM("amountGco2eq") as total 
+       FROM bank_entries 
+       WHERE "shipId"=$1 AND year=$2`,
             [shipId, year]
         );
 
@@ -23,7 +25,8 @@ export class BankRepositoryPg implements BankRepository {
     ): Promise<void> {
 
         await pool.query(
-            "INSERT INTO bank_entries (ship_id, year, amount_gco2eq) VALUES ($1,$2,$3)",
+            `INSERT INTO bank_entries ("shipId","year","amountGco2eq")
+       VALUES ($1,$2,$3)`,
             [shipId, year, amount]
         );
     }
@@ -35,7 +38,8 @@ export class BankRepositoryPg implements BankRepository {
     ): Promise<void> {
 
         await pool.query(
-            "INSERT INTO bank_entries (ship_id, year, amount_gco2eq) VALUES ($1,$2,$3)",
+            `INSERT INTO bank_entries ("shipId","year","amountGco2eq")
+       VALUES ($1,$2,$3)`,
             [shipId, year, -amount]
         );
     }
