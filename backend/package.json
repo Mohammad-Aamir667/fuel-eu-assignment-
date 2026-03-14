@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "ts-node src/infrastructure/server/app.ts",
     "build": "tsc",
-    "start": "node dist/infrastructure/server/app.js"
+    "start": "node dist/infrastructure/server/app.js",
+    "seed": "ts-node src/infrastructure/db/seed/seed.ts"
   },
   "keywords": [],
   "author": "",
