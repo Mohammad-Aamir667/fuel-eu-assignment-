@@ -29,8 +29,39 @@ I verified that the generated fields matched the dataset provided in the assignm
 Types were confirmed as `string`, `number`, and `boolean` as appropriate.
 
 ---
+# AI Agent Workflow Log
 
-<!-- ## Example 2 – Project Structure Guidance
+## Agents Used
+
+* GitHub Copilot (VS Code extension)
+* GitHub Copilot Chat (for prompts and code generation)
+
+---
+
+## Example 1 – Domain Entity Generation
+
+**Prompt**
+
+Generate a TypeScript interface for a Route domain entity with fields:
+routeId, vesselType, fuelType, year, ghgIntensity, fuelConsumption,
+distance, totalEmissions, isBaseline.
+
+**Agent Used**
+
+GitHub Copilot Chat
+
+**Output**
+
+Copilot generated a TypeScript interface representing the Route entity.
+
+**Validation / Corrections**
+
+I verified that the generated fields matched the dataset provided in the assignment specification.
+Types were confirmed as `string`, `number`, and `boolean` as appropriate.
+
+---
+
+## Example 2 – Project Structure Guidance
 
 **Prompt**
 
@@ -60,45 +91,18 @@ backend/src/core/domain/
 
 ---
 
-## Best Practices Followed -->
+## Best Practices Followed
 
-<!-- * Architecture and folder structure were created manually to maintain clean hexagonal design.
+* Architecture and folder structure were created manually to maintain clean hexagonal design.
 * AI was used mainly for boilerplate generation and reasoning support.
 * All generated outputs were reviewed before being committed to the repository.
-### Example 3 – Compliance Balance Function
 
-**Prompt**
 
-Write a TypeScript function to compute FuelEU compliance balance.
 
-Formula:
-Energy = fuelConsumption × 41000
-ComplianceBalance = (Target − ghgIntensity) × Energy
 
-Target intensity = 89.3368
 
-**Agent Used**
 
-GitHub Copilot Chat
 
-**AI Output**
 
-Copilot generated a TypeScript function implementing the formula.
 
-**Issue Observed**
 
-The generated code used `export` syntax but the project TypeScript configuration (`verbatimModuleSyntax: true`) caused a module compatibility error.
-
-**Correction**
-
-Manually updated `tsconfig.json` by removing `verbatimModuleSyntax` to align the project with NodeNext module behavior.
-
-**Validation**
-
-Verified that the implemented formula matches the specification in the assignment:
-
-CB = (Target − Actual) × Energy
-
-Energy = fuelConsumption × 41000.
-
-After updating the TypeScript configuration, the function compiled successfully and the calculation logic was validated. -->
