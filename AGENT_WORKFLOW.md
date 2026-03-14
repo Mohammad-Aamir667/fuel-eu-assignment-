@@ -586,3 +586,43 @@ POST /pools
 
 
 All APIs responded correctly after database and repository fixes.
+
+
+### Example 33 – Jest Testing Setup
+
+Issue
+
+Backend required unit tests for domain logic and API integration.
+
+Agent Used
+
+ChatGPT
+
+Resolution
+
+Installed Jest, ts-jest and Supertest, configured the test environment,
+and created unit tests for comparison logic and compliance balance.
+
+
+### Example 34 – Fix Jest Open Handle Issue
+
+Issue
+Jest did not exit after tests completed because the Express server was started during test execution.
+
+Agent Used
+ChatGPT
+
+Resolution
+Separated server startup from the Express application. The app is now exported from `app.ts` and the server is started from a dedicated `server.ts` file.
+
+
+### Example 35 – Integration Testing with Supertest
+
+Issue
+Needed to verify that HTTP endpoints worked correctly across controller, repository, and database layers.
+
+Agent Used
+ChatGPT
+
+Resolution
+Implemented integration tests using Supertest to validate /routes and /pools endpoints. These tests ensured correct API responses and database interactions.
