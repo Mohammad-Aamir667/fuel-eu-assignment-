@@ -98,6 +98,40 @@ backend/src/core/domain/
 * All generated outputs were reviewed before being committed to the repository.
 
 
+### Example 3 – Compliance Balance Function
+
+**Prompt**
+
+Write a TypeScript function to compute FuelEU compliance balance.
+
+Formula:
+Energy = fuelConsumption × 41000
+ComplianceBalance = (Target − ghgIntensity) × Energy
+
+Target intensity = 89.3368
+
+**Agent Used**
+
+GitHub Copilot Chat
+
+**AI Output**
+
+Copilot generated a TypeScript function implementing the formula.
+
+**Issue Observed**
+
+The generated code used `export` syntax but the project TypeScript configuration (`verbatimModuleSyntax: true`) caused a module compatibility error.
+
+**Correction**
+
+Manually updated `tsconfig.json` by removing `verbatimModuleSyntax` to align the project with NodeNext module behavior.
+
+**Validation**
+
+After the configuration change, the TypeScript error disappeared and the function compiled successfully.
+
+
+
 
 
 
