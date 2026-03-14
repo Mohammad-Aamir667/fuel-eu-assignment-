@@ -128,9 +128,27 @@ Manually updated `tsconfig.json` by removing `verbatimModuleSyntax` to align the
 
 **Validation**
 
-After the configuration change, the TypeScript error disappeared and the function compiled successfully.
+Verified that the implemented formula matches the specification in the assignment:
+
+CB = (Target − Actual) × Energy
+
+Energy = fuelConsumption × 41000.
+
+After updating the TypeScript configuration, the function compiled successfully and the calculation logic was validated.
 
 
+## Example 4 – Route Comparison Logic
+
+Prompt:
+Write a TypeScript function to compare route GHG intensity with baseline
+using percentDiff = ((comparison / baseline) - 1) * 100.
+
+Agent Used:
+GitHub Copilot Chat
+
+Validation:
+Verified that the percent difference formula matches the assignment
+specification and added defensive handling for baseline = 0.
 
 
 
