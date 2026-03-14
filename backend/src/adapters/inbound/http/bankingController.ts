@@ -36,3 +36,16 @@ export const applyBankedAmount = async (req: Request, res: Response) => {
         amount
     });
 };
+export const getBankRecords = async (req: Request, res: Response) => {
+
+    const shipId = req.query.shipId as string;
+    const year = Number(req.query.year);
+
+    const amount = await bankRepo.getBankedAmount(shipId, year);
+
+    res.json({
+        shipId,
+        year,
+        bankedAmount: amount
+    });
+};
