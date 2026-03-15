@@ -626,3 +626,256 @@ ChatGPT
 
 Resolution
 Implemented integration tests using Supertest to validate /routes and /pools endpoints. These tests ensured correct API responses and database interactions.
+
+
+### Example 36 – Frontend Project Initialization
+
+Prompt
+
+How should a React + TypeScript project be initialized for a FuelEU compliance dashboard with hexagonal architecture?
+
+Agent Used
+
+ChatGPT
+
+Output
+
+Suggested creating a React project using Vite with TypeScript and organizing the frontend according to the assignment’s hexagonal structure:
+
+src/
+  core/
+  adapters/
+  shared/
+
+Validation / Corrections
+
+Verified that the folder structure matches the architecture required in the assignment brief. Created the folders manually and ensured React components were placed in the UI adapter layer.
+
+---
+
+### Example 37 – Tailwind CSS Setup
+
+Prompt
+
+How to configure TailwindCSS with Vite + React TypeScript project?
+
+Agent Used
+
+ChatGPT
+
+Output
+
+Suggested installing Tailwind dependencies and configuring:
+
+tailwind.config.js
+postcss.config.js
+src/index.css
+
+Validation / Corrections
+
+Encountered compatibility issues with Tailwind v4 and Vite. Resolved by downgrading to Tailwind v3 and updating the configuration paths in "tailwind.config.js".
+
+---
+
+### Example 38 – API Client Setup
+
+Prompt
+
+Create an Axios API client for communicating with the backend service.
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Copilot generated a reusable API client using Axios.
+
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "http://localhost:3000",
+});
+
+Validation / Corrections
+
+Verified that the API client correctly communicates with backend endpoints such as "/routes" and "/routes/comparison".
+
+---
+
+### Example 39 – Routes Tab Implementation
+
+Prompt
+
+Generate a React component that displays a table of routes retrieved from "/routes".
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Copilot generated a React component and hook structure:
+
+useRoutes.ts
+RoutesPage.tsx
+
+The component displays route information in a table.
+
+Validation / Corrections
+
+Confirmed that the fields matched the dataset defined in the assignment (routeId, vesselType, fuelType, year, ghgIntensity).
+
+---
+
+### Example 40 – Dashboard Navigation Layout
+
+Prompt
+
+Create a React dashboard layout with tabs for Routes, Compare, Banking, and Pooling.
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Generated a tab-based dashboard component with buttons switching between pages.
+
+Validation / Corrections
+
+Adjusted styles using TailwindCSS and verified that each tab renders the correct page component.
+
+---
+
+### Example 41 – Comparison Feature Implementation
+
+Prompt
+
+Create a React page that fetches "/routes/comparison" and displays percent difference and compliance status.
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Copilot generated a hook ("useComparison") and a table component displaying:
+
+routeId
+percentDiff
+isCompliant
+
+Validation / Corrections
+
+Tested the API integration and verified the correct compliance indicators ("✅" and "❌").
+
+---
+
+### Example 42 – GHG Comparison Chart
+
+Prompt
+
+Generate a chart component to visualize GHG intensity across routes.
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Generated a "Recharts" bar chart component displaying route IDs and GHG intensities.
+
+Validation / Corrections
+
+Integrated the chart into the Compare tab and verified that it renders correctly using route data fetched from "/routes".
+
+---
+
+### Example 43 – Banking Dashboard
+
+Prompt
+
+Create a React interface for banking surplus and applying banked compliance balance.
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Generated a hook ("useBanking") and UI components for:
+
+Current banked amount
+Bank surplus action
+Apply banked amount action
+
+Validation / Corrections
+
+Tested integration with backend endpoints:
+
+GET /banking/records
+POST /banking/bank
+POST /banking/apply
+
+---
+
+### Example 44 – Pooling Dashboard
+
+Prompt
+
+Create a UI to create a compliance pool using "/pools".
+
+Agent Used
+
+GitHub Copilot
+
+Output
+
+Generated a pooling hook and page allowing pool creation with year input.
+
+Validation / Corrections
+
+Tested by sending requests to "/pools" and confirmed successful responses containing "poolId".
+
+---
+
+### Example 45 – Frontend Integration Testing
+
+Prompt
+
+Verify that frontend pages correctly integrate with backend APIs.
+
+Agent Used
+
+ChatGPT
+
+Output
+
+Suggested testing each dashboard tab by manually interacting with backend endpoints and validating UI responses.
+
+Validation / Corrections
+
+Confirmed that:
+
+- Routes tab displays seeded route data
+- Compare tab shows compliance comparison
+- Banking tab updates banked values
+- Pooling tab creates compliance pools successfully
+
+---
+
+Observations
+
+AI agents significantly accelerated UI scaffolding and API integration. Copilot was particularly helpful in generating React component boilerplate and hooks. ChatGPT assisted with debugging configuration issues such as Tailwind setup, Vite compatibility, and API integration problems.
+
+Manual validation remained necessary to ensure that generated code adhered to the assignment architecture and backend API contracts.
+
+---
+
+Best Practices Followed
+
+- Maintained hexagonal architecture in frontend and backend
+- Used AI primarily for boilerplate generation and debugging assistance
+- Verified all generated code through manual testing and review
+- Documented AI usage transparently in this workflow log
