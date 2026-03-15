@@ -1,246 +1,286 @@
-# FuelEU Maritime Compliance Platform – Backend
+FuelEU Maritime Compliance Platform
 
-## Overview
+Overview
 
-This project implements a minimal backend for a **FuelEU Maritime compliance platform**.
-It provides APIs to manage maritime routes, compute compliance balances, and support **banking and pooling mechanisms** according to FuelEU regulations.
+This project implements a minimal FuelEU Maritime compliance platform consisting of a backend API and a frontend dashboard.
 
-The project follows **Hexagonal Architecture (Ports & Adapters)** to clearly separate business logic from infrastructure concerns.
+The system enables:
+
+- Viewing maritime route data
+- Comparing route GHG intensities against regulatory targets
+- Calculating Compliance Balance (CB)
+- Banking surplus compliance credits
+- Creating compliance pools for ships
+
+The project follows a Hexagonal Architecture (Ports & Adapters) to separate business logic from infrastructure components.
 
 Technologies used:
 
-* **Node.js**
-* **TypeScript**
-* **Express**
-* **PostgreSQL**
-* **Jest + Supertest (Testing)**
+Frontend
+
+- React
+- TypeScript
+- TailwindCSS
+- Axios
+- Recharts
+
+Backend
+
+- Node.js
+- TypeScript
+- Express
+- PostgreSQL
+
+Testing
+
+- Jest
+- Supertest
 
 ---
 
-# Architecture
+Architecture
 
-The project follows a **Hexagonal (Clean Architecture) structure**.
+Both frontend and backend follow a Hexagonal (Clean) Architecture.
 
-```
+Backend Structure
+
 src/
   core/
     domain/        → domain entities
-    application/   → business logic (calculations)
+    application/   → business logic
     ports/         → repository interfaces
 
   adapters/
     inbound/http/  → controllers
-    outbound/postgres/ → PostgreSQL repository implementations
+    outbound/postgres/ → database adapters
 
   infrastructure/
-    db/            → database configuration & seed script
-    server/        → Express server setup
+    db/            → database configuration
+    server/        → express server
 
   shared/
-```
 
-### Architecture Principle
+This architecture ensures that:
 
-```
-Domain → Application → Ports → Adapters → Infrastructure
-```
-
-* Core logic is **independent of frameworks**
-* Database and HTTP frameworks are implemented as **adapters**
+- Business logic is independent of frameworks
+- Database and HTTP layers act as interchangeable adapters
 
 ---
 
-# Features Implemented
+Frontend Structure
 
-### Routes
+src/
+  core/
+    domain/
+    application/
+    ports/
 
-```
+  adapters/
+    ui/
+      components/
+      pages/
+      hooks/
+
+    infrastructure/
+      api/
+
+  shared/
+
+Frontend uses the same architecture principle to separate UI logic from data access.
+
+---
+
+Backend Features
+
+Routes
+
 GET /routes
 GET /routes/comparison
 POST /routes/:id/baseline
-```
 
-Displays route data and compares GHG intensity against the FuelEU target.
+Displays route information and compares GHG intensity values.
 
 ---
 
-### Compliance Balance
+Compliance Balance
 
-```
 GET /compliance/cb?shipId&year
-```
 
-Computes compliance balance using:
+Compliance balance formula:
 
-```
-ComplianceBalance = (Target − Actual) × Energy
 Energy = fuelConsumption × 41000
-```
 
-Target intensity:
+Compliance Balance =
+(Target − Actual) × Energy
 
-```
+Target intensity used:
+
 89.3368 gCO₂e/MJ
-```
 
 ---
 
-### Banking
+Banking
 
-```
+Implements FuelEU Article 20 – Banking
+
 GET  /banking/records
 POST /banking/bank
 POST /banking/apply
-```
 
-Implements **FuelEU Article 20 – Banking**.
-
-Ships with surplus compliance balance can bank credits and apply them later.
+Ships with surplus compliance balance can bank credits and apply them to deficits.
 
 ---
 
-### Pooling
+Pooling
 
-```
+Implements FuelEU Article 21 – Pooling
+
 POST /pools
-```
 
-Implements **FuelEU Article 21 – Pooling**.
+Pooling allows multiple ships to combine compliance balances while ensuring:
 
-Pooling allows ships with surplus to offset deficit ships while respecting constraints:
-
-* Sum(adjustedCB) ≥ 0
-* Deficit ships cannot exit worse
-* Surplus ships cannot exit negative
+- Total pool balance ≥ 0
+- Deficit ships do not exit worse
+- Surplus ships do not exit negative
 
 ---
 
-# Database Setup
+Frontend Dashboard
 
-### Install PostgreSQL
+The React dashboard contains four main tabs:
 
-Create database:
+Routes
+Compare
+Banking
+Pooling
 
-```
+Routes
+
+Displays all route data retrieved from the backend.
+
+Compare
+
+Shows:
+
+- baseline vs comparison routes
+- percent difference
+- compliance status
+
+Includes a GHG comparison chart using Recharts.
+
+Banking
+
+Allows users to:
+
+- view banked compliance balance
+- bank surplus
+- apply banked credits
+
+Pooling
+
+Allows users to create compliance pools and view pool creation results.
+
+---
+
+Database Setup
+
+Install PostgreSQL and create a database:
+
 CREATE DATABASE fuel_eu;
-```
 
 ---
 
-# Seed Database
+Seed Database
 
 Run:
 
-```
 npm run seed
-```
 
-This creates tables:
+Tables created:
 
-```
 routes
 ship_compliance
 bank_entries
 pools
 pool_members
-```
 
-and inserts sample route data.
+Sample route data is inserted automatically.
 
 ---
 
-# Running the Project
+Running the Backend
 
 Install dependencies:
 
-```
 npm install
-```
 
 Seed database:
 
-```
 npm run seed
-```
 
-Run server:
+Start server:
 
-```
 npm run dev
-```
 
-Server starts on:
+Server runs at:
 
-```
 http://localhost:3000
-```
 
 ---
 
-# Running Tests
+Running the Frontend
 
-Tests are implemented using **Jest and Supertest**.
+Navigate to frontend folder:
 
-Run:
+cd frontend
+npm install
+npm run dev
 
-```
+Frontend runs at:
+
+http://localhost:5173
+
+---
+
+Testing
+
+Testing is implemented using Jest and Supertest.
+
+Run tests:
+
 npm test
-```
 
-Test coverage includes:
+Tests include:
 
-* comparison logic
-* compliance balance calculation
-* routes API
-* pooling API
-
----
-
-# Sample API Response
-
-Example:
-
-```
-GET /routes
-```
-
-Response:
-
-```json
-[
-  {
-    "routeId": "R001",
-    "vesselType": "Container",
-    "fuelType": "HFO",
-    "year": 2024,
-    "ghgIntensity": 91
-  }
-]
-```
+- comparison calculation
+- compliance balance calculation
+- routes API integration
+- pooling API integration
 
 ---
 
-# AI Agent Usage
+AI Agent Usage
 
-AI tools were used for:
+AI tools were used to assist with:
 
-* generating repository boilerplate
-* debugging SQL queries
-* designing tests
-* resolving TypeScript configuration issues
-* improving architecture consistency
+- repository scaffolding
+- React component generation
+- debugging configuration issues
+- database schema refactoring
+- generating test templates
 
-Full details are documented in:
+The full AI interaction log is documented in:
 
-```
 AGENT_WORKFLOW.md
-```
 
 ---
 
-# Future Improvements
+Future Improvements
 
-* add migrations for database schema
-* improve pooling allocation algorithm
-* add authentication layer
-* implement frontend dashboard
+Possible improvements include:
+
+- database migration system
+- stronger validation rules for pooling
+- authentication layer
+- enhanced data visualization
+- deployment configuration
