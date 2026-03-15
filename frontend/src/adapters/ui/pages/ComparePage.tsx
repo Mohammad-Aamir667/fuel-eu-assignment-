@@ -1,8 +1,11 @@
 import { useComparison } from "../hooks/useComparison";
+import { useRoutes } from "../hooks/useRoutes";
+import GhgChart from "../components/GhgChart";
 
 export default function ComparePage() {
 
-    const data = useComparison();
+    const comparison = useComparison();
+    const routes = useRoutes();
 
     return (
         <div>
@@ -23,7 +26,7 @@ export default function ComparePage() {
 
                 <tbody>
 
-                    {data.map((r) => (
+                    {comparison.map((r) => (
 
                         <tr key={r.routeId} className="border">
 
@@ -44,6 +47,8 @@ export default function ComparePage() {
                 </tbody>
 
             </table>
+
+            <GhgChart data={routes} />
 
         </div>
     );
